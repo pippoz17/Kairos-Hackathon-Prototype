@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b14" />
+  <meta name="description" content="A.I.'s View is an evidence-first AI research assistant that shows what supports an answer." />
+  <title>A.I.'s View — See beyond the answer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="A.I.'s View home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>A.I.'s View</strong><small>RESEARCH, WITH RECEIPTS.</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home</button>
+        <button class="nav-item" data-view="new"><span class="nav-icon">＋</span> New investigation</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> My research <span class="nav-count" id="saved-count">0</span></button>
+        <button class="nav-item" data-view="about"><span class="nav-icon">ⓘ</span> About</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="team-card">
+          <div class="team-orbit"><span></span></div>
+          <div><strong>Built by Ping Prompterz</strong><small>KAIROS 2027 · SRM Chennai</small></div>
+        </div>
+        <div class="sidebar-foot"><span class="pulse-dot"></span><span id="system-status">Checking services…</span></div>
+        <div class="version-line">PROTOTYPE 0.1.0 <span>•</span> KAIROS 2027</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="crumbs"><span>Workspace</span><i>/</i><strong id="breadcrumb-current">Home</strong></div>
+        <div class="topbar-right"><span class="topbar-note">Evidence-first research</span><span class="topbar-avatar">P</span></div>
+      </header>
+
+      <section id="view-home" class="view active-view">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> RESEARCH, RECONSIDERED</div>
+            <h1>See beyond<br /><em>the answer.</em></h1>
+            <p class="hero-subtitle">Research smarter. Compare sources. Understand what the evidence actually says.</p>
+            <div class="hero-proof"><span class="proof-icon">✳</span><span>We don't just give you an answer.<br /><strong>We show you what supports it.</strong></span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="art-core"><span class="core-cross">✳</span><span class="core-label">EVIDENCE<br />LENS</span></div>
+            <div class="art-node node-a"><b>01</b><span>Sources</span></div>
+            <div class="art-node node-b"><b>02</b><span>Claims</span></div>
+            <div class="art-node node-c"><b>03</b><span>Clarity</span></div>
+            <div class="art-glow"></div>
+          </div>
+        </div>
+
+        <div class="research-card" id="research-entry">
+          <div class="research-card-head"><div><span class="card-kicker">START WITH A QUESTION</span><h2>What would you like to investigate today?</h2></div><span class="input-count" id="question-count">0 / 500</span></div>
+          <form id="research-form">
+            <label class="sr-only" for="research-question">Research question</label>
+            <textarea id="research-question" maxlength="500" minlength="12" placeholder="Ask a question worth looking into…" required></textarea>
+            <div class="research-actions"><span class="input-hint"><span class="hint-dot"></span> A clear question leads to a better investigation.</span><button type="submit" class="primary-btn" id="start-btn">Start investigation <span>↗</span></button></div>
+          </form>
+          <div class="suggestion-row"><span class="suggestion-label">TRY ONE</span>
+            <button class="suggestion-chip" data-question="How is AI changing employment opportunities in India?">AI & employment in India <span>↗</span></button>
+            <button class="suggestion-chip" data-question="Can colleges reduce electricity consumption without expensive infrastructure?">Campus energy use <span>↗</span></button>
+            <button class="suggestion-chip" data-question="What are the advantages and disadvantages of electric vehicles?">Electric vehicles <span>↗</span></button>
+          </div>
+        </div>
+
+        <div class="how-row">
+          <div class="how-intro"><span class="card-kicker">A BETTER WAY TO RESEARCH</span><h3>From question<br />to understanding.</h3></div>
+          <article class="how-item"><span class="how-number">01</span><div class="how-icon cyan">⌕</div><h4>Investigate</h4><p>Search the web and gather relevant source material for your question.</p></article>
+          <article class="how-item"><span class="how-number">02</span><div class="how-icon purple">⎇</div><h4>Verify</h4><p>Connect individual claims to real passages from the sources.</p></article>
+          <article class="how-item"><span class="how-number">03</span><div class="how-icon lime">✳</div><h4>Understand</h4><p>See where evidence agrees, differs, or is still missing.</p></article>
+        </div>
+
+        <section class="bottom-workspace">
+          <div class="section-heading"><div><span class="card-kicker">YOUR WORKSPACE</span><h3>Pick up where you left off.</h3></div><button class="text-btn" data-view="library">View saved research <span>→</span></button></div>
+          <div id="recent-list" class="recent-list"><div class="empty-inline"><span class="empty-symbol">⌁</span><div><strong>Your research will live here.</strong><p>Save an investigation to return to it later.</p></div></div></div>
+          <div class="sample-banner"><div class="sample-mark">✳</div><div><span class="card-kicker">TAKE A LOOK AROUND</span><h4>Explore the Evidence Lens before you begin.</h4><p>Open a clearly labelled illustrative preview. No API call needed.</p></div><button id="sample-btn" class="secondary-btn">Explore sample <span>↗</span></button></div>
+        </section>
+        <footer class="page-footer"><span>© 2026 Ping Prompterz · A.I.'s View</span><span>ASK <i>→</i> INVESTIGATE <i>→</i> INSPECT EVIDENCE</span></footer>
+      </section>
+
+      <section id="view-progress" class="view">
+        <div class="progress-page">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LIVE INVESTIGATION</div>
+          <div class="progress-heading"><h1>Let's look at<br /><em>the evidence.</em></h1><p id="progress-question" class="progress-question"></p></div>
+          <div class="progress-panel"><div class="progress-panel-top"><span class="live-indicator"><i></i> WORKING ON IT</span><span id="progress-stage-label">Preparing investigation</span></div><div class="stage-list" id="stage-list"></div><div class="progress-foot"><span class="spinner"></span><span id="progress-message">Preparing your investigation…</span></div></div>
+          <p class="progress-note">Each step updates as the backend completes it. This can take a little while when sources or AI services are responding slowly.</p>
+        </div>
+      </section>
+
+      <section id="view-results" class="view">
+        <div class="results-topline"><div><div class="eyebrow"><span class="eyebrow-line"></span> INVESTIGATION BRIEF <span class="live-pill" id="result-kind">LIVE RESEARCH</span></div><h1 id="result-title">Research findings</h1><p id="result-question" class="result-question"></p></div><div class="result-actions"><button class="secondary-btn" id="export-btn">↓ Export .md</button><button class="primary-btn" id="save-btn">Save investigation <span>＋</span></button></div></div>
+        <div class="summary-panel"><div class="summary-mark">✳</div><div><span class="card-kicker">EXECUTIVE SUMMARY</span><p id="result-summary"></p></div></div>
+        <div class="results-meta" id="results-meta"></div>
+        <div class="results-layout"><div class="findings-column"><div class="section-heading compact"><div><span class="card-kicker">THE EVIDENCE LENS</span><h2>What the sources are saying.</h2></div><span class="lens-key"><i></i> Claim <i></i> Evidence</span></div><div id="findings-list" class="findings-list"></div>
+          <div class="limitations-panel" id="limitations-panel"><div class="limitations-icon">ⓘ</div><div><strong>What to keep in mind</strong><ul id="limitations-list"></ul></div></div>
+        </div><aside class="sources-column"><div class="sources-head"><div><span class="card-kicker">RESEARCH TRAIL</span><h3>Sources collected</h3></div><span class="source-count" id="source-count">0</span></div><div id="sources-list" class="sources-list"></div><div class="source-note">A source appearing here means it was returned by the search provider. It does not mean every statement on that page has been independently verified.</div></aside></div>
+        <section class="followup-panel" id="followup-panel"><div class="followup-intro"><span class="card-kicker">KEEP INVESTIGATING</span><h3>One more thing on your mind?</h3><p>Ask a follow-up using this investigation's source material. No new web search is performed.</p></div><div class="followup-thread" id="followup-thread"></div><form id="followup-form" class="followup-form"><label class="sr-only" for="followup-question">Follow-up question</label><input id="followup-question" placeholder="Ask about the evidence you just explored…" maxlength="500" required /><button class="primary-btn" type="submit">Ask follow-up <span>↗</span></button></form><div class="followup-suggestions" id="followup-suggestions"></div></section>
+        <footer class="page-footer"><span>Evidence status is an AI-assisted assessment, not a guarantee of truth.</span><button class="text-btn" data-view="home">← Back to home</button></footer>
+      </section>
+
+      <section id="view-library" class="view">
+        <div class="library-heading"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR WORKSPACE</div><h1>My <em>research.</em></h1><p>Saved investigations, ready when you are.</p></div>
+        <div id="library-list" class="library-list"><div class="loading-library"><span class="spinner"></span> Loading saved investigations…</div></div>
+        <footer class="page-footer"><span>Private to this local prototype.</span><button class="text-btn" data-view="home">← Back to home</button></footer>
+      </section>
+
+      <section id="view-about" class="view">
+        <div class="library-heading"><div class="eyebrow"><span class="eyebrow-line"></span> WHY THIS EXISTS</div><h1>Answers need<br /><em>evidence.</em></h1><p>A.I.'s View is an evidence-first AI research assistant built by Ping Prompterz for KAIROS 2027.</p></div>
+        <div class="about-grid"><article><span class="card-kicker">THE PROBLEM</span><h3>Research is scattered.</h3><p>People jump between tabs, long articles, and conflicting claims. It is hard to see which source supports which point.</p></article><article><span class="card-kicker">OUR APPROACH</span><h3>Make the evidence visible.</h3><p>Search first, analyse retrieved material, then connect individual claims to inspectable source passages.</p></article><article><span class="card-kicker">OUR PROMISE</span><h3>Show the limits, too.</h3><p>When sources disagree or do not provide enough support, the interface should say so rather than pretending certainty.</p></article></div>
+        <div class="about-team"><div class="team-orbit"><span></span></div><div><span class="card-kicker">THE TEAM</span><h3>Ping Prompterz</h3><p>Afeef Adil Aleem · Nithin · Jyothsana · Elakiya<br />SRM, Chennai</p></div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="evidence-backdrop" id="evidence-backdrop"></div>
+  <aside class="evidence-drawer" id="evidence-drawer" aria-label="Evidence inspector" aria-hidden="true">
+    <div class="drawer-head"><div><span class="card-kicker">EVIDENCE INSPECTOR</span><h3>Look closer.</h3></div><button class="icon-btn" id="close-drawer" aria-label="Close evidence inspector">×</button></div>
+    <div id="drawer-content" class="drawer-content"></div>
+  </aside>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
