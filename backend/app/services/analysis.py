@@ -1,6 +1,8 @@
 """Gemini analysis with strict source-ID and verbatim-quote validation."""
+import logging
 import json
 import re
+logger = logging.getLogger("ai_view.gemini")
 from app.core.config import settings
 from app.schemas.research import ResearchAnalysis, FollowUpAnalysis
 
@@ -48,7 +50,29 @@ def _generate_json(prompt: str, schema: type):
     except AIProviderError:
         raise
     except Exception as exc:
-        message = str(exc).lower()
+
+    logger.exception(
+        "GEMINI FAILURE | Model: %s | Error Type: %s | Details: %s",
+        settings.gemini_model,
+        type(exc).__name__,
+        str(exc)[:1000],
+    )
+
+    message = str(exc).lower()
+
+    if "429" in message or "resource_exhausted" in message:
+        raise AIProviderError(
+            "Gemini rate limit reached. Please wait and try again."
+        ) from exc
+
+    if "api key" in message or "unauthenticated" in message or "permission_denied" in message:
+        raise AIProviderError(
+            "Gemini rejected the API key. Check GEMINI_API_KEY."
+        ) from exc
+
+    raise AIProviderError(
+        "Gemini analysis failed. Check the backend logs for details."
+    ) from exc
         if "429" in message or "resource_exhausted" in message:
             raise AIProviderError("Gemini rate limit reached. Please wait and try again.") from exc
         if "api key" in message or "unauthenticated" in message or "permission_denied" in message:
