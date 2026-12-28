@@ -43,8 +43,26 @@ def _generate_json(prompt: str, schema: type):
         genai, types = _gemini_sdk()
 
         with genai.Client(
-            api_key=settings.gemini_api_key
-        ) as client:
+    api_key=settings.gemini_api_key,
+    http_options=types.HttpOptions(
+        retry_options=types.HttpRetryOptions(
+            attempts=3,
+            initial_delay=1.0,
+            max_delay=3.0,
+            exp_base=2.0,
+            jitter=1.0,
+            http_status_codes=[
+                408,
+                429,
+                500,
+                502,
+                503,
+                504,
+                529,
+            ],
+        )
+    ),
+) as client:
 
             response = client.models.generate_content(
                 model=settings.gemini_model,
